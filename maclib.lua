@@ -561,16 +561,17 @@ function MacLib:Window(Settings)
 	-- `Icon`; render it here as well instead of limiting it to tabs/launchers.
 	local headerIconSource = Settings.HeaderLogo or Settings.Icon
 	local hasHeaderIcon = headerIconSource ~= nil and tostring(headerIconSource) ~= ""
-	local headerIconOffset = hasHeaderIcon and 66 or 0
+	local headerIconSize = math.clamp(tonumber(Settings.HeaderLogoSize) or 58, 20, 58)
+	local headerIconOffset = hasHeaderIcon and (headerIconSize + 8) or 0
 	informationHolder.ClipsDescendants = false
 	local headerIconGhost = Instance.new("ImageLabel")
 	headerIconGhost.Name = "HeaderIconGhost"
 	headerIconGhost.AnchorPoint = Vector2.new(0, 0.5)
 	headerIconGhost.BackgroundTransparency = 1
 	headerIconGhost.BorderSizePixel = 0
-	headerIconGhost.Position = UDim2.new(0, -12, 0.5, -11)
+	headerIconGhost.Position = UDim2.new(0, -math.floor((headerIconSize + 14) / 6), 0.5, -math.floor((headerIconSize + 14) / 6))
 	headerIconGhost.Rotation = -7
-	headerIconGhost.Size = UDim2.fromOffset(72, 72)
+	headerIconGhost.Size = UDim2.fromOffset(headerIconSize + 14, headerIconSize + 14)
 	headerIconGhost.ScaleType = Enum.ScaleType.Fit
 	headerIconGhost.ImageTransparency = 0.82
 	headerIconGhost.Visible = hasHeaderIcon
@@ -581,8 +582,8 @@ function MacLib:Window(Settings)
 	headerIcon.AnchorPoint = Vector2.new(0, 0.5)
 	headerIcon.BackgroundTransparency = 1
 	headerIcon.BorderSizePixel = 0
-	headerIcon.Position = UDim2.new(0, 0, 0.5, -6)
-	headerIcon.Size = UDim2.fromOffset(58, 58)
+	headerIcon.Position = UDim2.new(0, 0, 0.5, -math.floor(headerIconSize * 0.1))
+	headerIcon.Size = UDim2.fromOffset(headerIconSize, headerIconSize)
 	headerIcon.ScaleType = Enum.ScaleType.Fit
 	headerIcon.Visible = hasHeaderIcon
 	headerIcon.ZIndex = 3
@@ -832,7 +833,7 @@ function MacLib:Window(Settings)
 			sidebarGroup.Position = UDim2.fromOffset(0, 115)
 			sidebarGroup.Size = UDim2.new(1, 0, 1, -115)
 			titleFrame.Size = UDim2.new(1, -headerIconOffset, 0, 42)
-			headerIcon.Position = UDim2.fromOffset(0, 15)
+			headerIcon.Position = UDim2.fromOffset(0, math.max(0, 42 - headerIconSize) / 2)
 			tagRail.Position = UDim2.fromOffset(0, 44)
 			tagRail.Size = UDim2.fromOffset(math.min(86, math.max(64, contentWidth - 21)), 24)
 		else
@@ -840,7 +841,7 @@ function MacLib:Window(Settings)
 			sidebarGroup.Position = UDim2.fromOffset(0, 91)
 			sidebarGroup.Size = UDim2.new(1, 0, 1, -91)
 			titleFrame.Size = UDim2.new(1, -headerIconOffset, 1, 0)
-			headerIcon.Position = UDim2.new(0, 0, 0.5, -6)
+			headerIcon.Position = UDim2.new(0, 0, 0.5, -math.floor(headerIconSize * 0.1))
 			local width = math.clamp(contentWidth - wantedX - 21, 62, 84)
 			tagRail.Position = UDim2.fromOffset(wantedX, 2)
 			tagRail.Size = UDim2.fromOffset(width + 2, 24)
